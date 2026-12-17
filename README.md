@@ -2,6 +2,11 @@
 
 A 100% free, local-first MVP for benchmarking **Retrieval-Augmented Generation (RAG)** configurations on PDF documents. Compare chunk sizes, chunk overlaps, and `top_k` retrieval settings while tracking groundedness/hallucination scores, query latency, and retrieved chunk evidence.
 
+🔗 **[Live Demo (Streamlit)](https://rag-evaluation-lab-e5txn83kxulietgdwaneyw.streamlit.app/)**  
+⚙️ **[Backend API (Render)](https://rag-evaluation-api.onrender.com/)**
+
+> **Live Deployment:** The Streamlit UI is hosted on **Streamlit Cloud**, and the FastAPI backend is hosted on **Render**.
+
 ---
 
 ## Project Structure
@@ -112,6 +117,16 @@ The system works **completely offline** without Ollama. However, if you want ful
 4. Set `OLLAMA_MODEL=llama3` (or `mistral`) in `.env`.
 
 > **Offline Guarantee:** All embeddings run locally using `sentence-transformers` (`all-MiniLM-L6-v2`), vectors are stored locally in `ChromaDB` (`./chroma_db`), and if Ollama is not running or unreachable, `query_rag` automatically falls back to an offline extractive answer returning the most relevant sentence from the retrieved PDF chunks. (Note: the first run of `all-MiniLM-L6-v2` downloads the open-source Hugging Face weights once and caches them locally.)
+
+---
+
+## Screenshots
+
+### Single Question Query
+![Single Question Query](query.png)
+
+### Batch Evaluation
+![Batch Evaluation](batch.png)
 
 ---
 
