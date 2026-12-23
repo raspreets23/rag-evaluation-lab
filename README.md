@@ -104,6 +104,21 @@ The dashboard will open in your browser at `http://localhost:8501`.
 
 ---
 
+## Docker Deployment
+
+Build and start both the FastAPI backend and Streamlit frontend using Docker Compose:
+
+```bash
+docker-compose up --build
+```
+
+- **Frontend (Streamlit UI):** `http://localhost:8501`
+- **Backend (FastAPI Docs):** `http://localhost:8000/docs`
+- **Persistence:** ChromaDB vector data persists on the host via the `./chroma_db` volume mount (`./chroma_db:/app/chroma_db`).
+- **Host Ollama Access:** On Windows, `host.docker.internal` allows the backend container (`OLLAMA_URL=http://host.docker.internal:11434`) to reach an Ollama instance running on the host machine.
+
+---
+
 ## Installing and Running Ollama (Optional)
 
 The system works **completely offline** without Ollama. However, if you want full generative LLM answers instead of the extractive sentence fallback:

@@ -24,7 +24,7 @@ from rag_engine import (
 
 load_dotenv()
 
-API_BASE_URL = "https://rag-evaluation-api.onrender.com/"
+API_BASE_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 DEFAULT_BATCH_QUESTIONS = [
     "What is the main topic or purpose of this document?",
